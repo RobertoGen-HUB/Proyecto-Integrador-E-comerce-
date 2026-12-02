@@ -9,7 +9,32 @@
 </head>
 <body>
 
-  <p>Hola Mundo soy yo Xd</p>
+  <form id="taskForm">
+  <div class="form-group">
+    <label for="taskName">Nombre</label>
+    <input type="text" class="form-control" id="taskName">
+  </div>
+
+  <div class="form-group">
+    <label for="taskDescription">Descripción</label>
+    <textarea class="form-control" id="taskDescription" rows="3"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="taskAssignedTo">AsignadoA</label>
+    <input type="text" class="form-control" id="taskAssignedTo">
+  </div>
+
+  <div class="form-group">
+    <label for="taskDueDate">Fecha de Entrega</label>
+    <input type="date" class="form-control" id="taskDueDate">
+  </div>
+
+  <div class="form-group">
+    <label for="taskStatus">Estado</label>
+    <input type="text" class="form-control" id="taskStatus">
+  </div>
+</form>
 
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDV..." crossorigin="anonymous"></script>
   <script src="script.js"></script>

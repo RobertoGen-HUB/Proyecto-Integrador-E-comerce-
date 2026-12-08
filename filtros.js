@@ -1,1 +1,0 @@
-// Aqui trabajara el SCRUM-26 (Fer) //

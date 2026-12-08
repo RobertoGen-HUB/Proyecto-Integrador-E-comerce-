@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - SnackHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="productos.css">
+</head>
+<body>
+
+    <div class="offcanvas offcanvas-start sidebar" tabindex="-1" id="sidebarMenu">
+        <div class="offcanvas-header">
+            <h3 class="fw-bold">SnackHub</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div class="d-grid gap-3">
+                <a href="panel.html" class="btn btn-outline-dark">Dashboard</a>
+                <a href="productos.html" class="btn btn-dark">Productos</a>
+                <a href="#" class="btn btn-outline-dark">Pedidos</a>
+                <a href="#" class="btn btn-outline-dark">Clientes</a>
+                <a href="#" class="btn btn-outline-dark">Configuración</a>
+            </div>
+            <div class="mt-auto mb-3">
+                <a href="index.html" class="btn btn-danger w-100">Cerrar sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid p-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <button class="btn btn-warning fw-bold" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+                                Menú
+                            </button>
+                            <div>
+                                <h3 class="mb-0 fw-bold">Catálogo</h3>
+                                <small class="text-muted" id="contador-productos">0 productos</small>
+                            </div>
+                        </div>
+                        <div class="search-container">
+                            <input type="text" id="buscador" class="form-control searchbar rounded-pill bg-light border-0" placeholder="Buscar por nombre o SKU...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <div class="d-flex gap-2" id="filtros-categoria">
+                <button class="btn btn-warning rounded-pill px-4 fw-bold filter-btn" data-categoria="Todos">Todos</button>
+                <button class="btn btn-light rounded-pill px-4 text-muted filter-btn" data-categoria="Snacks">Snacks</button>
+                <button class="btn btn-light rounded-pill px-4 text-muted filter-btn" data-categoria="Temáticos">Temáticos</button>
+            </div>
+            <button class="btn btn-warning rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#modalProducto" onclick="prepararNuevoProducto()">
+                + Añadir producto
+            </button>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mb-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="text-uppercase text-muted small bg-light">
+                                    <tr>
+                                        <th class="ps-4 py-3 border-0">Producto</th>
+                                        <th class="py-3 border-0">Categoría</th>
+                                        <th class="py-3 border-0">Precio</th>
+                                        <th class="py-3 border-0">Stock</th>
+                                        <th class="py-3 border-0 text-end pe-4">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-productos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-1">Editar producto</h4>
+                        <p class="text-muted small mb-4" id="texto-editar">Selecciona un producto de la tabla</p>
+                        <div class="upload-area bg-warning-subtle rounded-4 p-4 text-center mb-4 d-flex flex-column justify-content-center align-items-center" style="height: 120px; cursor: pointer;">
+                            <i class="bi bi-cloud-arrow-up fs-3 mb-2"></i>
+                            <span class="fw-bold small">Sube una imagen</span>
+                        </div>
+                        <form id="form-editar">
+                            <input type="hidden" id="edit-id">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Nombre</label>
+                                <input type="text" class="form-control" id="edit-nombre" required>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <label class="form-label small fw-bold">Categoría</label>
+                                    <select class="form-select" id="edit-categoria">
+                                        <option value="Snacks">Snacks</option>
+                                        <option value="Temáticos">Temáticos</option>
+                                        <option value="Bebidas">Bebidas</option>
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small fw-bold">Precio (MXN)</label>
+                                    <input type="number" step="0.01" class="form-control" id="edit-precio" required>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <label class="form-label small fw-bold">Stock</label>
+                                    <input type="number" class="form-control" id="edit-stock" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small fw-bold">SKU</label>
+                                    <input type="text" class="form-control" id="edit-sku" required>
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="button" class="btn btn-warning fw-bold rounded-pill py-2" onclick="guardarCambios()">Guardar cambios</button>
+                                <button type="button" class="btn btn-light text-danger rounded-pill py-2 fw-bold" onclick="eliminarProductoActual()">Eliminar producto</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProducto" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Añadir nuevo producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-nuevo">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Nombre</label>
+                            <input type="text" class="form-control" id="new-nombre" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">Categoría</label>
+                                <select class="form-select" id="new-categoria">
+                                    <option value="Snacks">Snacks</option>
+                                    <option value="Temáticos">Temáticos</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">Precio (MXN)</label>
+                                <input type="number" step="0.01" class="form-control" id="new-precio" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">Stock</label>
+                                <input type="number" class="form-control" id="new-stock" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">SKU</label>
+                                <input type="text" class="form-control" id="new-sku" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-warning fw-bold rounded-pill px-4" onclick="agregarNuevoProducto()">Guardar producto</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@
   <body>
     <nav class="navbar bg-light border-bottom">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="#">nombre de la tienda/agregar acceso al carrito</a>
+        <a class="navbar-brand fw-bold" href="#">Snacks ÑamÑam</a>
         <div id="slot-header-equipo"></div>
       </div>
     </nav>
@@ -29,49 +29,90 @@
            ========================================================= -->
           
   
-     <section id="modulo-contenedor-base" class="modulo-bloque-base my-5">
+     <section id="modulo-contenedor-base" class="modulo-bloque-base contacto-namnam my-5">
         <div class="row g-4">
           <div class="col-12 col-lg-7">
             <h2 class="h4 fw-bold mb-2">Contacto</h2>
             <p class="text-muted mb-4">
-              ¿Tienes dudas sobre pedidos, snacks o colaboraciones? Escríbenos aquí.
+              ¿Tienes dudas sobre tu pedido, snacks, colaboraciones o devoluciones? Escríbenos aquí.
             </p>
 
-            <form id="modulo-form-contacto" class="row g-3" novalidate>
-              <div class="col-12 col-md-6">
-                <label for="modulo-contacto-nombre" class="form-label">Nombre</label>
-                <input type="text" class="form-control" id="modulo-contacto-nombre" placeholder="Tu nombre" required>
-              </div>
+            <form id="formContacto" novalidate>
+        <!-- Nombre -->
+        <div class="mb-3">
+          <label for="nombre" class="form-label fw-semibold">Nombre <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="nombre" placeholder="Tu nombre" required>
+          <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+        </div>
 
-              <div class="col-12 col-md-6">
-                <label for="modulo-contacto-correo" class="form-label">Correo electrónico</label>
-                <input type="email" class="form-control" id="modulo-contacto-correo" placeholder="correo@ejemplo.com" required>
-              </div>
+        <!-- Correo -->
+        <div class="mb-3">
+          <label for="correo" class="form-label fw-semibold">Correo electrónico <span class="text-danger">*</span></label>
+          <input type="email" class="form-control" id="correo" placeholder="correo@ejemplo.com" required>
+          <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
+        </div>
 
-              <div class="col-12">
-                <label for="modulo-contacto-mensaje" class="form-label">Mensaje</label>
-                <textarea class="form-control" id="modulo-contacto-mensaje" rows="4" placeholder="Escribe tu mensaje..." required></textarea>
-              </div>
+        <!-- Nuevo: Selector de Motivo -->
+        <div class="mb-3">
+          <label for="motivo" class="form-label fw-semibold">Motivo de contacto <span class="text-danger">*</span></label>
+          <select class="form-select" id="motivo" required>
+            <option value="" selected disabled>Selecciona una opción...</option>
+            <option value="pedido">Dudas sobre mi pedido</option>
+            <option value="snacks">Información de snacks / ingredientes</option>
+            <option value="devolucion">Devoluciones o reembolsos</option>
+            <option value="colaboracion">Colaboraciones / Mayoreo</option>
+            <option value="otro">Otro asunto</option>
+          </select>
+          <div class="invalid-feedback">Selecciona el motivo de tu mensaje.</div>
+        </div>
 
-              <div class="col-12">
-                <button type="submit" class="btn btn-dark modulo-btn-accion">Enviar mensaje</button>
-              </div>
-            </form>
+        <!-- Nuevo: Número de pedido (Opcional) -->
+        <div class="mb-3">
+          <label for="numPedido" class="form-label fw-semibold">Número de pedido <span class="text-muted fw-normal">(opcional)</span></label>
+          <input type="text" class="form-control" id="numPedido" placeholder="Ej. #NAM-1042">
+        </div>
 
-            <div id="modulo-contacto-aviso" class="alert alert-success mt-3 d-none" role="alert"></div>
-          </div>
+        <!-- Mensaje -->
+        <div class="mb-3">
+          <label for="mensaje" class="form-label fw-semibold">Mensaje <span class="text-danger">*</span></label>
+          <textarea class="form-control" id="mensaje" rows="4" placeholder="Escribe tu mensaje..." required></textarea>
+          <div class="invalid-feedback">Por favor escribe tu mensaje.</div>
+        </div>
 
-          <div class="col-12 col-lg-5">
-            <div class="p-4 border rounded bg-light h-100">
-              <h3 class="h5 fw-bold mb-3">Canales de atención</h3>
-              <p class="mb-2"><strong>Correo:</strong> contacto@tienda-snacks.ejemplo</p>
-              <p class="mb-2"><strong>Horario:</strong> Lunes a viernes, 9:00 a 18:00</p>
-              <p class="mb-0 text-muted small">
-                Espacio listo para completar con los datos oficiales de la tienda.
-              </p>
+        <!-- Nuevo: Aviso de privacidad -->
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="privacidad" required>
+          <label class="form-check-label small text-muted" for="privacidad">
+            He leído y acepto el <a href="#" class="text-decoration-underline">Aviso de Privacidad</a>. <span class="text-danger">*</span>
+          </label>
+          <div class="invalid-feedback">Debes aceptar el aviso de privacidad para continuar.</div>
+        </div>
+
+        <!-- Botón de envío -->
+        <button type="submit" class="btn btn-dark btn-enviar w-100 py-2 fw-semibold">Enviar mensaje</button>
+
+        <!-- Alerta de éxito (oculta por defecto) -->
+        <div id="alertaExito" class="alert alert-success mt-3 d-none" role="alert">
+          ¡Gracias por escribirnos! Hemos recibido tu mensaje y te responderemos pronto.
+        </div>
+      </form>
+    </div>
+
+   <div class="col-12 col-lg-5">
+          <div class="p-4 rounded-3 canales-atencion">
+            <h3 class="h4 fw-bold mb-3">Canales de atención</h3>
+            <p class="mb-2"><strong>Correo:</strong> namnam@contacto.com</p>
+            <p class="mb-2"><strong>Teléfono:</strong> 7205797097</p>
+            <p class="mb-2"><strong>Horario:</strong> Lunes a viernes, 9:00 a.m. a 6:00 p.m.</p>
+            <p class="mb-2"><strong>Domicilio:</strong> Montecito 38 piso 28 of. 12/13, Nápoles, Benito Juárez, 03810 Ciudad de México, CDMX.</p>
+            <p class="mb-3"><strong>Envíos:</strong> A todo México (3 a 7 días hábiles; $50 o gratis desde $299).</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="mailto:namnam@contacto.com" class="btn btn-dark btn-sm flex-fill">Enviar correo</a>
+              <a href="tel:7205797097" class="btn btn-outline-dark btn-sm flex-fill">Llamar ahora</a>
             </div>
           </div>
         </div>
+      </div>
       </section>
     </main>
 

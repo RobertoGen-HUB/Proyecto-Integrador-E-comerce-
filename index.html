@@ -29,11 +29,50 @@
            ========================================================= -->
           
   
-      <!-- =========================================================
+     <section id="modulo-contenedor-base" class="modulo-bloque-base my-5">
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <h2 class="h4 fw-bold mb-2">Contacto</h2>
+            <p class="text-muted mb-4">
+              ¿Tienes dudas sobre pedidos, snacks o colaboraciones? Escríbenos aquí.
+            </p>
 
-           Tarea del SCRUM-28 (fanny): CONTACTOS
+            <form id="modulo-form-contacto" class="row g-3" novalidate>
+              <div class="col-12 col-md-6">
+                <label for="modulo-contacto-nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="modulo-contacto-nombre" placeholder="Tu nombre" required>
+              </div>
 
-           ========================================================= -->
+              <div class="col-12 col-md-6">
+                <label for="modulo-contacto-correo" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="modulo-contacto-correo" placeholder="correo@ejemplo.com" required>
+              </div>
+
+              <div class="col-12">
+                <label for="modulo-contacto-mensaje" class="form-label">Mensaje</label>
+                <textarea class="form-control" id="modulo-contacto-mensaje" rows="4" placeholder="Escribe tu mensaje..." required></textarea>
+              </div>
+
+              <div class="col-12">
+                <button type="submit" class="btn btn-dark modulo-btn-accion">Enviar mensaje</button>
+              </div>
+            </form>
+
+            <div id="modulo-contacto-aviso" class="alert alert-success mt-3 d-none" role="alert"></div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="p-4 border rounded bg-light h-100">
+              <h3 class="h5 fw-bold mb-3">Canales de atención</h3>
+              <p class="mb-2"><strong>Correo:</strong> contacto@tienda-snacks.ejemplo</p>
+              <p class="mb-2"><strong>Horario:</strong> Lunes a viernes, 9:00 a 18:00</p>
+              <p class="mb-0 text-muted small">
+                Espacio listo para completar con los datos oficiales de la tienda.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
 <footer class="border-top py-4 mt-5">

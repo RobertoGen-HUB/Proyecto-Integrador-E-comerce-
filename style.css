@@ -1,4 +1,17 @@
-.wireframe-box {
-  border-style: dashed !important;
+/* =========================================================
+   Estilos aislados de bloque - E-commerce de Snacks
+   ========================================================= */
+
+.modulo-bloque-base {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.modulo-wireframe {
+  border: 2px dashed #adb5bd;
   min-height: 110px;
+}
+
+.modulo-btn-accion {
+  cursor: pointer;
 }

@@ -3,7 +3,7 @@
 
 const STORAGE_KEY = "ecommerce_cart_v1";
 
-// Datos genéricos de prueba (luego se conectan a tu backend / catálogo real)
+
 const MOCK_PRODUCTS = [
   { id: "p-1", name: "Termo Acero 20oz", price: 350, stock: 5 },
   { id: "p-2", name: "Tarjetero Metálico", price: 220, stock: 3 },
@@ -14,7 +14,7 @@ const MOCK_PRODUCTS = [
 ];
 
 const MOCK_COUPONS = {
-  PROMO10: 0.10 // 10% de descuento
+  PROMO10: 0.10 // 
 };
 
 let state = loadState();

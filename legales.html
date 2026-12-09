@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Base Wireframe - E-commerce de Snacks</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    >
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav class="navbar bg-light border-bottom">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">Snacks ÑamÑam</a>
+        <div id="slot-header-equipo"></div>
+      </div>
+    </nav>
+     <nav class="navbar navbar-expand-lg border-bottom bg-white sticky-top">
+      <div class="container gap-3">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+          <img src="images/LOGO.jpeg" alt="Logo Snack" height="38" />
+          <span class="brand-title">[SNACK LOGO]</span>
+        </a>
+
+        <!-- Buscador central en escritorio -->
+        <form class="d-none d-lg-flex flex-grow-1 mx-3" role="search">
+          <input
+            class="form-control form-control-sm"
+            type="search"
+            placeholder="Buscar papitas, gomitas, nueces, sin azúcar..."
+          />
+        </form>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <a href="#" class="btn btn-outline-secondary btn-sm">Cuenta</a>
+          <a href="#carrito" class="btn btn-dark btn-sm">
+            Carrito <span class="badge text-bg-light ms-1">2</span>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#wfNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>

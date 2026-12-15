@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Soporte | Snacks ÑamÑam</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Estilos del módulo -->
+    <link rel="stylesheet" href="soporte.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="py-3 border-bottom bg-white">
+        <div class="container d-flex align-items-center gap-2">
+
+            <img src="../images/LOGO.jpeg"
+                 alt="Logo Snacks ÑamÑam"
+                 height="40">
+
+            <span class="brand-title fw-bold">ñam ñam</span>
+
+        </div>
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container py-5">
+
+        <div class="soporte-contenedor">
+
+            <!-- PRESENTACIÓN -->
+            <section class="soporte-encabezado">
+
+                <h1>Centro de Soporte</h1>
+
+                <p>
+                    ¿Tienes algún problema con tu pedido?
+                    Estamos para ayudarte.
+                </p>
+
+            </section>
+
+
+            <!-- FORMULARIO DE SOPORTE -->
+            <section class="card soporte-card mx-auto">
+
+                <h2 class="h4 mb-3">Generar un ticket</h2>
+
+                <p class="text-muted small mb-4">
+                    Completa el siguiente formulario para registrar tu solicitud
+                    y recibir un número de seguimiento.
+                </p>
+
+
+                <form id="formSoporte" novalidate>
+
+                    <!-- Nombre -->
+                    <div class="mb-3">
+
+                        <label for="nombre" class="form-label">
+                            Nombre completo
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="nombre"
+                            placeholder="Escribe tu nombre"
+                            required>
+
+                    </div>
+
+
+                    <!-- Correo -->
+                    <div class="mb-3">
+
+                        <label for="correo" class="form-label">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="correo"
+                            placeholder="correo@ejemplo.com"
+                            required>
+
+                    </div>
+
+
+                    <!-- Número de pedido -->
+                    <div class="mb-3">
+
+                        <label for="pedido" class="form-label">
+                            Número de pedido
+                            <span class="text-muted fw-normal">(opcional)</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="pedido"
+                            placeholder="Ej. #NAM-1042">
+
+                    </div>
+
+
+                    <!-- Motivo -->
+                    <div class="mb-3">
+
+                        <label for="motivo" class="form-label">
+                            Motivo de la solicitud
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="motivo"
+                            required>
+
+                            <option value="" selected disabled>
+                                Selecciona una opción
+                            </option>
+
+                            <option value="Pedido no recibido">
+                                Pedido no recibido
+                            </option>
+
+                            <option value="Producto incorrecto">
+                                Producto incorrecto
+                            </option>
+
+                            <option value="Producto dañado">
+                                Producto dañado
+                            </option>
+
+                            <option value="Problema con el pago">
+                                Problema con el pago
+                            </option>
+
+                            <option value="Devolución o reembolso">
+                                Devolución o reembolso
+                            </option>
+
+                            <option value="Otro">
+                                Otro asunto
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Descripción -->
+                    <div class="mb-4">
+
+                        <label for="descripcion" class="form-label">
+                            Describe tu problema
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="descripcion"
+                            rows="4"
+                            placeholder="Cuéntanos cómo podemos ayudarte..."
+                            required></textarea>
+
+                    </div>
+
+
+                    <!-- BOTÓN GENERAR TICKET -->
+                    <button
+                        type="submit"
+                        class="btn btn-snack w-100">
+
+                        Generar ticket
+
+                    </button>
+
+                </form>
+
+
+                <!-- MENSAJE DE CONFIRMACIÓN -->
+                <div
+                    id="resultadoTicket"
+                    class="mt-4"
+                    aria-live="polite">
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="border-top py-4 bg-white mt-4">
+
+        <div class="container text-center">
+
+            <p class="small text-muted mb-0">
+                © 2026 Snacks ÑamÑam | Centro de Soporte
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- JAVASCRIPT DEL MÓDULO SOPORTE -->
+    <script src="soporte.js"></script>
+
+</body>
+</html>

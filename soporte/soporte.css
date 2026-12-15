@@ -1,0 +1,115 @@
+
+/* =================================
+   MÓDULO SOPORTE - SNACKS ÑAMÑAM
+================================= */
+
+/* CONTENEDOR GENERAL */
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #ffffff;
+    color: #2B1110;
+}
+
+h1, h2, h3 {
+    font-family: "Baloo 2", cursive;
+}
+
+/* SECCIÓN PRINCIPAL */
+
+.soporte-contenedor {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* ENCABEZADO */
+
+.soporte-encabezado {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.soporte-encabezado h1 {
+    color: var(--snack-accent, #FF8400);
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.soporte-encabezado p {
+    color: #6c757d;
+}
+
+/* TARJETA DEL FORMULARIO */
+
+.soporte-card {
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.soporte-card h2 {
+    color: var(--snack-accent, #FF8400);
+    font-weight: 700;
+}
+
+/* ETIQUETAS */
+
+.soporte-card .form-label {
+    color: #2B1110;
+    font-weight: 600;
+}
+
+/* CAMPOS */
+
+.soporte-card .form-control,
+.soporte-card .form-select {
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    padding: 11px 13px;
+    font-family: "Poppins", sans-serif;
+}
+
+.soporte-card .form-control:focus,
+.soporte-card .form-select:focus {
+    border-color: var(--snack-accent, #FF8400);
+    box-shadow: 0 0 0 0.2rem rgba(255, 132, 0, 0.15);
+}
+
+/* BOTÓN */
+
+.btn-snack {
+    background-color: var(--snack-accent, #FF8400);
+    border-color: var(--snack-accent, #FF8400);
+    color: var(--snack-accent-text, #ffffff);
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-snack:hover {
+    background-color: var(--snack-accent-hover, #BA4000);
+    border-color: var(--snack-accent-hover, #BA4000);
+    color: var(--snack-accent-text, #ffffff);
+}
+
+/* RESULTADO DEL TICKET */
+
+#resultadoTicket {
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    .soporte-card {
+        padding: 20px;
+    }
+
+    .soporte-encabezado h1 {
+        font-size: 2.2rem;
+    }
+}

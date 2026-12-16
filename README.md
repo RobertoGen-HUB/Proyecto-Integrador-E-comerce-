@@ -20,3 +20,18 @@ Accesos rápidos por categoría: Botones diferenciados por color para filtrar pr
 🟢 Fit / Proteína (Mezclas y nueces)
 
 🟡 Para compartir (Antojos en compañía)
+
+2. 🛒 Catálogo y Productos Destacados ("Más Vendidos")
+   Carrusel/Grid dinámico: Agrupación por secciones temáticas (ej. 01 / Salados y Enchilados: Picantes, 02 / Sin Picante: Dulces y más).
+
+Tarjetas de producto detalladas:
+
+Fotografía del producto y peso (ej. 150 g, 100 g, 120 g, 200 g).
+
+Etiquetas (Badges): TOP VENTAS, SIN AZÚCAR, NUEVO, KETO.
+
+Descripción breve, precio en MXN y calificación por estrellas con número de reseñas.
+
+Botón directo "+ Agregar al carrito".
+
+Ordenamiento: Filtro por popularidad y paginación de productos destacados.

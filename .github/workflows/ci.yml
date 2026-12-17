@@ -1,0 +1,29 @@
+
+name: CI - Verificación básica
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verificar-estructura:
+    name: Verificar archivos principales
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Comprobar archivos principales
+        run: |
+          echo "Verificando Snacks ÑamÑam..."
+
+          test -f index.html || { echo "Falta index.html"; exit 1; }
+          test -f style.css || { echo "Falta style.css"; exit 1; }
+          test -f script.js || { echo "Falta script.js"; exit 1; }
+
+          echo "Comprobación completada."
